@@ -74,9 +74,3 @@ void RPN::Process(char c) {
 		throw std::exception();
 	_stack.push_back(static_cast<int>(result));
 }
-
-int RPN::Result() const {
-	if (_stack.size() != 1)
-		throw std::exception();
-	return _stack.front();
-}
