@@ -11,7 +11,6 @@ class RPN {
 	~RPN();
 
 	RPN(const char*);
-	int Result() const;
 
    private:
 	void Process(char c);

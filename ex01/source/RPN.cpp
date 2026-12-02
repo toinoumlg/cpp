@@ -1,9 +1,9 @@
 #include "RPN.hpp"
 
-#include <limits.h>
-
 #include <cctype>
+#include <climits>
 #include <exception>
+#include <iostream>
 
 RPN::RPN() {}
 
@@ -39,6 +39,7 @@ RPN::RPN(const char* str) {
 	}
 	if (_stack.size() != 1)
 		throw std::exception();
+	std::cout << _stack.front() << std::endl;
 }
 
 void RPN::Process(char c) {

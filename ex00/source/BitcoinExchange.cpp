@@ -161,13 +161,12 @@ static double CheckValue(const std::string& buff, const std::size_t sep) {
 		throw BadInput(buff);
 
 	char* end = NULL;
-	errno = 0;
 	const double value = std::strtod(sub.c_str(), &end);
 	if (*end != 0)
 		throw BadInput(buff);
 	if (sub[0] == '-' || value < 0.0)
 		throw std::runtime_error("not a positive number.");
-	if (errno == ERANGE || value > 1000.0)
+	if (value > 1000.0)
 		throw std::runtime_error("too large a number.");
 	return value;
 }
