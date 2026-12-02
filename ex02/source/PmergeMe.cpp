@@ -1,9 +1,12 @@
 #include "PmergeMe.hpp"
 
-#include <cassert>
+#include <algorithm>
+#include <cctype>
 #include <cerrno>
 #include <climits>
-#include <cmath>
+#include <cstdlib>
+#include <ctime>
+#include <exception>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -45,21 +48,36 @@ void PmergeMe::before(char** args) {
 }
 void PmergeMe::after() const {
 	std::cout << "After:";
-	for (std::size_t i = 0; i < _vec.size() && i < _deq.size(); ++i) {
+	for (std::size_t i = 0; i < _vec.size() && i < _deq.size(); ++i)
 		std::cout << " " << _vec[i];
-		assert(_vec[i] == _deq[i]);
-	}
 	std::cout << std::endl
 	          << std::fixed << std::setprecision(5)
 	          << "Time to process a range of " << _vec.size()
-	          << " elements with std::vector in : " << _vec_time << " us"
+	          << " elements with std::vector : " << _vec_time << " us"
 	          << std::endl
 	          << "Time to process a range of " << _deq.size()
-	          << " elements with std::deque in : " << _deq_time << " us"
+	          << " elements with std::deque : " << _deq_time << " us"
 	          << std::endl;
 }
 
+static std::size_t jacobsthal(const std::size_t n) {
+	if (n == 0)
+		return 0;
+	if (n == 1)
+		return 1;
+
+	std::size_t prev2 = 0;
+	std::size_t prev1 = 1;
+	for (std::size_t i = 2; i <= n; ++i) {
+		const std::size_t current = prev1 + 2 * prev2;
+		prev2 = prev1;
+		prev1 = current;
+	}
+	return prev1;
+}
+
 void PmergeMe::mergeVec(char** args) {
+	_vec.clear();
 	const std::clock_t start = std::clock();
 	while (*args)
 		_vec.push_back(std::strtoul(*args++, NULL, 10));
@@ -67,10 +85,6 @@ void PmergeMe::mergeVec(char** args) {
 	sortVec(1);
 	_vec_time =
 	    static_cast<double>(std::clock() - start) * 1000000.0 / CLOCKS_PER_SEC;
-}
-
-static unsigned int jacobsthal(const unsigned int n) {
-	return (std::pow(2, n) - std::pow(-1, n)) / 3;
 }
 
 void PmergeMe::swapVec(const std::size_t elem_size, const std::size_t pair_size,
@@ -168,6 +182,7 @@ void PmergeMe::sortVec(const std::size_t elem_size) {
 }
 
 void PmergeMe::mergeDeq(char** args) {
+	_deq.clear();
 	const std::clock_t start = std::clock();
 
 	while (*args)

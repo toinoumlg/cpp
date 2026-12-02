@@ -3,7 +3,7 @@
 
 #include <list>
 
-class RPN : public std::list<int> {
+class RPN {
    public:
 	RPN();
 	RPN(const RPN&);
@@ -11,8 +11,11 @@ class RPN : public std::list<int> {
 	~RPN();
 
 	RPN(const char*);
-	void Process(char c);
 	int Result() const;
+
+   private:
+	void Process(char c);
+	std::list<int> _stack;
 };
 
 #endif

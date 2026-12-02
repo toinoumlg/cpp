@@ -1,8 +1,7 @@
 #ifndef PMERGE_ME_HPP
 #define PMERGE_ME_HPP
 
-#include <cstdlib>
-#include <ctime>
+#include <cstddef>
 #include <deque>
 #include <vector>
 

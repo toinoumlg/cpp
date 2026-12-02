@@ -1,4 +1,5 @@
 
+#include <exception>
 #include <iostream>
 
 #include "PmergeMe.hpp"
@@ -17,7 +18,7 @@ int main(int ac, char** av) {
 		merger.after();
 
 		return 0;
-	} catch (std::exception&) {
+	} catch (const std::exception&) {
 		std::cerr << "Error" << std::endl;
 		return 1;
 	}

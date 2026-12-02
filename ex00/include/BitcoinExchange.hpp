@@ -2,45 +2,46 @@
 #define BITCOIN_EXCHANGE_HPP
 
 #include <map>
+#include <ostream>
 #include <stdexcept>
-
-class Date {
-   public:
-	Date();
-	Date(const Date&);
-	Date(const std::string&);
-
-	Date& operator=(const Date&);
-	~Date();
-
-	bool IsValid() const;
-	bool operator==(const Date&) const;
-	bool operator!=(const Date&) const;
-	bool operator<(const Date&) const;
-
-	std::string ToString() const;
-
-   private:
-	short _year;
-	short _month;
-	short _day;
-};
+#include <string>
 
 class BitcoinExchange {
    public:
+	class Date {
+	   public:
+		Date();
+		Date(const Date&);
+		Date(const std::string&);
+		Date& operator=(const Date&);
+		~Date();
+
+		bool IsValid() const;
+		bool operator==(const Date&) const;
+		bool operator!=(const Date&) const;
+		bool operator<(const Date&) const;
+
+		std::string ToString() const;
+
+	   private:
+		short _year;
+		short _month;
+		short _day;
+	};
+
 	BitcoinExchange();
 	BitcoinExchange(const BitcoinExchange&);
 	BitcoinExchange& operator=(const BitcoinExchange&);
 	~BitcoinExchange();
 
-	void Exec(const char* file_path) const;
+	void Compute(const char*) const;
 
    private:
-	float GetClosest(const Date& input) const;
+	double GetClosest(const Date&) const;
 
-	std::map<Date, float> _data;
+	std::map<Date, double> _dates;
 };
 
-std::ostream& operator<<(std::ostream&, const Date&);
+std::ostream& operator<<(std::ostream&, const BitcoinExchange::Date&);
 
 #endif
